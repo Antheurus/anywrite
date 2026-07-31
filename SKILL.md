@@ -504,6 +504,21 @@ reports every outcome.
     Create the tag first with `tags create`, then the same write succeeds. If you maintain a
     personal `references/SPACES.md`-style cache (see above), keep its tag list current so
     this doesn't need re-discovering.
+17. **`attachments` works on ANY object type, not just `task`** — it's a space-level property
+    (format `files`), and Anytype attaches the relation ad-hoc on write even when the target
+    type's definition doesn't list it. Live-verified on a `page`: `types list` reports no
+    `attachments` on that type, yet the same
+    `--json '{"properties":[{"key":"attachments","files":["<file_id>"]}]}'` update lands and
+    reads back correctly. So attaching a screenshot is available on notes, pages, and projects
+    too — don't skip it because `types list` didn't advertise the property.
+18. **Writing `attachments` REPLACES the whole list, it never appends.** Live-verified: set
+    file A, then set file B in a second update, and the object ends up holding only B — A is
+    dropped silently, no error. To add a file to an object that may already have one, read the
+    current list first and write the union:
+    ```bash
+    anywrite objects get <space> <id> | python3 -c "import sys,json;p=[x for x in json.load(sys.stdin)['object']['properties'] if x['key']=='attachments'];print(json.dumps(p[0].get('files') or []))"
+    # then send those ids + <new_file_id> together in one files[] array
+    ```
 
 ## Errors
 

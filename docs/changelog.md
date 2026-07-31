@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.4 — Attach files to any page, not just tasks
+
+- Attaching a file now works on any kind of object — pages, notes, projects — not only tasks.
+  Anytype simply doesn't advertise the Attachments field on those types, but it accepts it, so
+  the agent no longer skips attaching a screenshot just because the page type didn't list it.
+- Documented that saving attachments replaces whatever was already attached instead of adding
+  to it. Adding a second file now reads the existing list first, so an earlier attachment isn't
+  silently wiped.
+- No action required after updating.
+
 ## v0.2.3 — Proof required before a task can go to Review
 
 - Finishing a task now requires attaching real evidence before it can move to "Review" — a

@@ -1,5 +1,29 @@
 # anywrite Progress
 
+## Session — 2026-07-31 — v0.2.4 (attachments: any type, and writes replace)
+
+User asked whether anywrite can attach files to *every* page, not just tasks — prompted by
+seeing an attached screenshot open and render inside Anytype. The recipe already existed
+(SKILL.md create-task step 5: `files upload` then `objects update --json` on the `attachments`
+property), but two facts it depended on were undocumented and both were load-bearing for the
+"every page" version of the ask, so both were probed live against the running desktop app
+rather than reasoned about. First: `types list` shows `attachments` on the `task` type only —
+`page`, `note`, `project`, `collection`, `bookmark` all report it absent — which reads as "not
+supported there". It is supported: `attachments` is a space-level property (format `files`,
+id `bafyrei...ubz4u`) and Anytype attaches the relation ad-hoc on write, verified by creating
+a throwaway `page`, uploading a content-unique probe file, setting the property, and reading it
+back populated. Second: writing the property REPLACES the entire list rather than appending —
+verified by setting file A then file B on one object and finding only B survived, silently and
+with no error, which would quietly destroy an existing attachment on any "add one more file"
+flow. Both landed as Gotcha #17 and #18 in SKILL.md, #18 with the read-current-list-then-write-
+the-union snippet. All four probe objects (2 pages, 3 files) were archived and the /tmp probe
+files removed; archived state confirmed per object. No CLI code changed — docs only. Also
+confirmed in passing that `limited_app_key` is present in `~/.anywrite/config.json`, so
+`embed-image` (inline image in the body, not just a property reference) is usable in this
+environment without another `grpc-auth` round.
+
+---
+
 ## Session — 2026-07-23 — v0.2.3 (mandatory completion evidence before Review)
 
 User flagged a concrete failure pattern from real usage: 7 of the last 10 tasks filed through
