@@ -200,8 +200,8 @@ back to `"In Progress"` — that status is the record that a review round happen
 with an issue, which `In Progress` alone wouldn't preserve. `"Done"` only ever gets set by the
 user themselves, or by the agent when the user explicitly says so after reviewing (e.g. "oke set
 jadi done") — never from the agent's own judgment that the work looks complete. If the board is
-missing the `"Review"` or `"Revision"` status option for the relevant type, ask the user rather
-than defaulting to `"Done"` or skipping the state.
+missing the `"Review"` or `"Revision"` status option for the relevant type, add the option
+(or use the board's nearest review-equivalent) and say so in one line; never default to `"Done"`.
 
 **Attach completion evidence before flipping to `"Review"` — mandatory, not optional.** The
 status lifecycle above enforces that only a human sets `"Done"`, but that alone doesn't stop the
@@ -249,8 +249,8 @@ anywrite tags create <space> status --name "Revision" --color <unused-color>  # 
 ```
 
 If you don't already have the task's id from earlier in the session, resolve it by name instead
-of guessing — and if more than one task plausibly matches, ask the user which one rather than
-picking:
+of guessing — and if more than one task plausibly matches, pick the closest by title and
+recency, state the pick in one line, and continue:
 
 ```bash
 # resolve the id if you only have a name/description
